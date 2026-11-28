@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шкаф по размеру вашей ниши — демо-лендинг</title>
+<meta name="description" content="Демо-лендинг для сбора заявок на замер встроенного шкафа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wall:#E7ECEF; --ink:#161B1F; --graphite:#262D33; --ply:#D8B785;
+    --tape:#F4C600; --white:#FFFFFF; --muted:#5B6670; --rule:#C5CED4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--wall);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .demo{background:var(--ink);color:#C9D1D6;font-size:13px;text-align:center;padding:7px 16px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header.top{padding:18px 0}
+  .brand{font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+  .brand span{display:inline-block;background:var(--tape);padding:1px 8px;margin-right:6px;border-radius:3px}
+  h1{font-size:clamp(38px,7.4vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 16px;max-width:12ch}
+  h2{font-size:clamp(28px,4.6vw,44px);letter-spacing:-.03em;line-height:1.05;margin:0 0 12px;font-weight:800;max-width:20ch}
+  .sub{margin:0 0 28px;color:var(--graphite);max-width:46ch}
+  section.band{padding:56px 0}
+  .on-white{background:var(--white)}
+  .on-dark{background:var(--graphite);color:var(--white)}
+  .on-dark .sub{color:#C3CCD2}
+  button,input{font:inherit}
+  :focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+
+  /* первый экран */
+  .hero{display:grid;gap:28px;padding:18px 0 56px}
+  .lead{font-size:19px;color:var(--graphite);max-width:34ch;margin:0}
+  .draw{width:100%;max-width:560px;height:auto;display:block;margin:22px 0 0}
+  .draw text{font-family:Onest,sans-serif;font-weight:700;font-size:15px;fill:var(--ink)}
+  .board{background:var(--white);border-radius:18px;padding:22px 20px 20px;box-shadow:0 1px 0 rgba(22,27,31,.08),0 18px 40px -24px rgba(22,27,31,.35)}
+  .board h2{font-size:20px;margin:0 0 4px;font-weight:700;letter-spacing:-.01em;max-width:none}
+  .board p.hint{margin:0 0 14px;color:var(--muted);font-size:15px}
+  .ctrl{display:grid;gap:14px;margin-bottom:18px}
+  .ctrl label{display:grid;gap:6px;font-size:15px;font-weight:500}
+  .ctrl .row{display:flex;justify-content:space-between;align-items:baseline}
+  .ctrl output{font-weight:800;font-size:17px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--tape) 0 9px,#E0B400 9px 10px)}
+  input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--tape) 0 9px,#E0B400 9px 10px)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:4px solid var(--white);box-shadow:0 0 0 1px var(--ink);margin-top:-9px;cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--white);box-shadow:0 0 0 1px var(--ink);cursor:pointer}
+  .fin{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .fin legend{font-size:15px;font-weight:500;padding:0;margin-bottom:8px}
+  .fin label{display:grid;gap:6px;justify-items:start;font-size:14px;font-weight:500;cursor:pointer;border:2px solid var(--rule);border-radius:10px;padding:8px;background:var(--white)}
+  .fin label:has(input:checked){border-color:var(--ink)}
+  .fin input,.opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .fin label:has(input:focus-visible),.opt label:has(input:focus-visible){outline:3px solid var(--tape);outline-offset:2px}
+  .fin i{display:block;width:100%;height:34px;border-radius:6px}
+  .est{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin:0 0 16px}
+  .est span{font-size:15px;color:var(--graphite)}
+  .est b{font-size:24px;letter-spacing:-.02em;white-space:nowrap}
+  .lead-form{display:grid;gap:10px}
+  .field{display:grid;gap:5px;font-size:14px;font-weight:500;color:var(--graphite)}
+  .field input{font-size:17px;padding:13px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--white);color:var(--ink);width:100%}
+  .field input:focus{border-color:var(--ink)}
+  .field input.bad{border-color:#B3261E;background:#FFF4F3}
+  button.go{font-weight:700;font-size:18px;padding:16px 18px;border:0;border-radius:10px;background:var(--ink);color:var(--white);cursor:pointer;margin-top:4px}
+  button.go:hover{background:#000}
+  .small{font-size:13px;color:var(--muted);margin:2px 0 0}
+  .err{color:#B3261E;font-size:15px;font-weight:700;margin:0}
+  .err:empty{display:none}
+  .done{display:none;padding:8px 0 4px}
+  .done h3{font-size:24px;margin:0 0 8px;letter-spacing:-.02em}
+  .done p{margin:0 0 14px;color:var(--graphite)}
+  .done button{font-weight:700;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:var(--ink)}
+  .sent .lead-form,.sent .ctrl,.sent p.hint,.sent .fin,.sent .est{display:none}
+  .sent .done{display:block}
+
+  /* выбор места */
+  .opt{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .opt legend{position:absolute;left:-9999px}
+  .opt label{display:block;cursor:pointer;border:2.5px solid transparent;border-radius:14px;padding:12px;background:var(--wall)}
+  .opt label:has(input:checked){border-color:var(--ink);background:var(--white)}
+  .opt svg{width:100%;height:auto;display:block;margin-bottom:8px}
+  .opt b{display:block;font-size:17px}
+  .opt span{color:var(--muted);font-size:14px}
+
+  /* внутри шкафа */
+  .inside{display:grid;gap:26px}
+  .seg{display:inline-flex;background:#3A434B;border-radius:12px;padding:4px;margin-bottom:22px;flex-wrap:wrap}
+  .seg button{border:0;background:transparent;color:#DCE3E8;font-weight:700;padding:10px 16px;border-radius:9px;cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--tape);color:var(--ink)}
+  .inside svg{width:100%;max-width:520px;height:auto;display:block;background:#313A41;border-radius:14px}
+  .parts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .parts li{border-top:1px solid #47515A;padding-top:12px}
+  .parts b{display:block;font-size:19px}
+  .parts span{color:#C3CCD2}
+
+  /* отделки */
+  .sw{display:grid;gap:14px}
+  .sw button{text-align:left;color:inherit;display:flex;gap:14px;align-items:center;background:var(--white);border-radius:14px;padding:12px;border:2.5px solid transparent;cursor:pointer;width:100%}
+  .sw button:hover{border-color:#B9C3CA}
+  .sw button.on{border-color:var(--ink)}
+  .sw i{flex:0 0 76px;height:76px;border-radius:10px;display:block}
+  .sw .t{flex:1;display:block}
+  .sw b{display:block;font-size:18px}
+  .sw .t span{color:var(--muted);font-size:15px}
+  .sw em{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap;padding:8px 12px;border-radius:8px;background:var(--wall)}
+  .sw button.on em{background:var(--ink);color:var(--white)}
+  .s1{background:repeating-linear-gradient(92deg,#D8B785 0 14px,#CDAA74 14px 16px,#DDBF90 16px 31px)}
+  .s2{background:linear-gradient(135deg,#F3F4F2,#DADDDB)}
+  .s3{background:linear-gradient(120deg,#9FB4BE 0,#DCE6EA 45%,#8FA5B0 55%,#C9D6DC 100%)}
+
+  /* цена */
+  .bill{max-width:640px;margin:0;padding:0;list-style:none}
+  .bill li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .bill li span{color:var(--graphite)}
+  .bill li b{white-space:nowrap}
+  .bill li.sum{border-bottom:0;border-top:3px solid var(--ink);margin-top:-1px;font-size:22px;letter-spacing:-.01em;align-items:baseline}
+  .bill li.sum b{font-size:30px;letter-spacing:-.02em}
+  .note{font-size:14px;color:var(--muted);max-width:60ch;margin:14px 0 0}
+  .jump{display:inline-block;margin-top:24px;background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;padding:15px 22px;border-radius:10px}
+
+  /* этапы */
+  .tl{display:grid;gap:22px;list-style:none;margin:16px 0 0;padding:0}
+  .tl li{border-top:3px solid var(--tape);padding-top:14px}
+  .tl b{display:block;font-size:22px;letter-spacing:-.01em;margin-bottom:4px}
+  .tl span{color:#C3CCD2}
+
+  /* вопросы */
+  .faq{max-width:760px}
+  .faq details{border-top:1px solid var(--rule)}
+  .faq details:last-child{border-bottom:1px solid var(--rule)}
+  .faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:19px;padding:18px 40px 18px 0;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"";position:absolute;right:6px;top:22px;width:12px;height:12px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .15s}
+  .faq details[open] summary::after{transform:rotate(-135deg);top:28px}
+  .faq p{margin:0 0 18px;color:var(--graphite);max-width:58ch}
+
+  /* последняя заявка */
+  .last{background:var(--tape);padding:56px 0}
+  .last h2{max-width:16ch}
+  .last .sub{color:var(--ink)}
+  .quick{display:grid;gap:10px;max-width:520px}
+  .quick input{font-size:18px;padding:15px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--white);color:var(--ink);width:100%}
+  .quick input.bad{background:#FFF4F3;border-color:#B3261E}
+  .quick button{font-weight:700;font-size:18px;padding:16px 18px;border:0;border-radius:10px;background:var(--ink);color:var(--white);cursor:pointer;white-space:nowrap}
+  .quick .err{color:#7A1410}
+  .quick-done{display:none;font-size:20px;font-weight:700;max-width:30ch;margin:0}
+  .last.sent .quick{display:none}
+  .last.sent .quick-done{display:block}
+
+  footer{padding:22px 0 40px;font-size:14px;color:var(--muted)}
+
+  @media (min-width:880px){
+    section.band,.last{padding:88px 0}
+    .hero{grid-template-columns:1fr 480px;align-items:start;gap:48px;padding:30px 0 80px}
+    .hero .txt{padding-top:20px}
+    .draw{margin-top:34px}
+    .opt{grid-template-columns:repeat(4,1fr)}
+    .inside{grid-template-columns:520px 1fr;gap:56px;align-items:start}
+    .sw{grid-template-columns:repeat(3,1fr)}
+    .sw button{flex-direction:column;align-items:flex-start}
+    .sw i{flex:none;width:100%;height:130px}
+    .sw em{align-self:stretch;text-align:center}
+    .tl{grid-template-columns:repeat(3,1fr);gap:32px}
+    .quick{grid-template-columns:1fr auto}
+    .quick .err{grid-column:1/-1}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-лендинг. Компания и цены вымышленные, заявка никуда не отправляется.</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span>В нишу</span>шкафы по размеру</div>
+  </header>
+
+  <section class="hero" id="zayavka">
+    <div class="txt">
+      <h1>Шкаф точно в вашу нишу</h1>
+      <p class="lead">Сдвиньте ползунки под размер своей стены и сразу увидите чертёж и примерную цену. Замерщик приедет уже с вашим расчётом.</p>
+      <svg class="draw" viewBox="0 0 440 330" role="img" aria-labelledby="drawTitle">
+        <title id="drawTitle">Чертёж шкафа по выбранным размерам</title>
+        <g id="cab"></g>
+      </svg>
+    </div>
+
+    <div class="board" id="board">
+      <h2>Размер вашей ниши</h2>
+      <p class="hint">Примерно, точные цифры снимет замерщик.</p>
+
+      <div class="ctrl">
+        <label>
+          <span class="row"><span>Ширина</span><output id="wOut">240 см</output></span>
+          <input type="range" id="w" min="120" max="400" step="10" value="240" aria-label="Ширина ниши в сантиметрах">
+        </label>
+        <label>
+          <span class="row"><span>Высота</span><output id="hOut">260 см</output></span>
+          <input type="range" id="h" min="200" max="300" step="5" value="260" aria-label="Высота ниши в сантиметрах">
+        </label>
+      </div>
+
+      <fieldset class="fin" id="fin">
+        <legend>Отделка</legend>
+        <label><input type="radio" name="fin" value="Шпон дуба" data-k="oak" checked><i class="s1"></i><span>Шпон дуба</span></label>
+        <label><input type="radio" name="fin" value="Матовая эмаль" data-k="enamel"><i class="s2"></i><span>Матовая эмаль</span></label>
+        <label><input type="radio" name="fin" value="Зеркало" data-k="mirror"><i class="s3"></i><span>Зеркало</span></label>
+      </fieldset>
+
+      <p class="est"><span>Примерная цена с установкой</span><b id="estTop"></b></p>
+
+      <form class="lead-form" id="form" novalidate>
+        <label class="field">Как к вам обращаться
+          <input type="text" id="name" autocomplete="name" placeholder="Имя">
+        </label>
+        <label class="field">Телефон
+          <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00">
+        </label>
+        <button class="go" type="button" id="go">Вызвать замерщика</button>
+        <p class="err" id="err" role="alert"></p>
+        <p class="small">Замер бесплатный. Перезвоним, чтобы выбрать день.</p>
+      </form>
+
+      <div class="done" id="done" tabindex="-1">
+        <h3>Заявка принята</h3>
+        <p id="doneText"></p>
+        <button type="button" id="again">Изменить размеры</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="band on-white">
+  <div class="wrap">
+    <h2>Куда ставим шкаф</h2>
+    <p class="sub">Выберите, как устроено место. Это попадёт в заявку, и замерщик возьмёт нужный инструмент.</p>
+    <fieldset class="opt" id="place">
+      <legend>Место для шкафа</legend>
+      <label><input type="radio" name="place" value="в нишу" checked>
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 72V8h104v64" fill="none" stroke="#161B1F" stroke-width="3"/><path d="M34 8v18h52V8" fill="none" stroke="#161B1F" stroke-width="3"/><rect x="36" y="10" width="48" height="14" fill="#F4C600"/></svg>
+        <b>В нишу</b><span>От стены до стены</span></label>
+      <label><input type="radio" name="place" value="вдоль стены">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 72V8h104v64" fill="none" stroke="#161B1F" stroke-width="3"/><rect x="24" y="10" width="72" height="14" fill="#F4C600"/></svg>
+        <b>Вдоль стены</b><span>С боковыми стенками</span></label>
+      <label><input type="radio" name="place" value="в угол">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 72V8h104v64" fill="none" stroke="#161B1F" stroke-width="3"/><path d="M10 10h60v14H24v30H10z" fill="#F4C600"/></svg>
+        <b>В угол</b><span>На две стены сразу</span></label>
+      <label><input type="radio" name="place" value="под скос">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 72V40L60 8l52 32v32" fill="none" stroke="#161B1F" stroke-width="3"/><path d="M12 70V42l30-18v46z" fill="#F4C600"/></svg>
+        <b>Под скос</b><span>Мансарда или лестница</span></label>
+    </fieldset>
+  </div>
+</section>
+
+<section class="band on-dark">
+  <div class="wrap">
+    <h2>Что будет внутри</h2>
+    <p class="sub">Наполнение собираем под ваши вещи. Переключите вариант и посмотрите разницу.</p>
+    <div class="seg" role="group" aria-label="Наполнение шкафа">
+      <button type="button" data-in="hang" aria-pressed="true">Больше плечиков</button>
+      <button type="button" data-in="shelf" aria-pressed="false">Больше полок</button>
+      <button type="button" data-in="mix" aria-pressed="false">Поровну</button>
+    </div>
+    <div class="inside">
+      <svg viewBox="0 0 520 360" role="img" aria-labelledby="inTitle"><title id="inTitle">Схема наполнения шкафа</title><g id="inner"></g></svg>
+      <ul class="parts" id="parts"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Три отделки на выбор</h2>
+    <p class="sub">Нажмите на отделку, шкаф на чертеже и цена изменятся.</p>
+    <div class="sw">
+      <button type="button" data-k="oak"><i class="s1"></i><span class="t"><b>Шпон дуба</b><span>Тёплый, с живым рисунком дерева</span></span><em>Выбрать</em></button>
+      <button type="button" data-k="enamel"><i class="s2"></i><span class="t"><b>Матовая эмаль</b><span>Ровный цвет под стены</span></span><em>Выбрать</em></button>
+      <button type="button" data-k="mirror"><i class="s3"></i><span class="t"><b>Зеркало</b><span>Делает комнату светлее</span></span><em>Выбрать</em></button>
+    </div>
+  </div>
+</section>
+
+<section class="band on-white">
+  <div class="wrap">
+    <h2>Из чего складывается цена</h2>
+    <p class="sub">Расчёт идёт по размерам, отделке и наполнению, которые вы выбрали выше.</p>
+    <ul class="bill">
+      <li><span id="bArea"></span><b id="bFront"></b></li>
+      <li><span id="bInLabel"></span><b id="bIn"></b></li>
+      <li><span>Замер, доставка и установка</span><b>входит в цену</b></li>
+      <li class="sum"><span>Примерно</span><b id="bSum"></b></li>
+    </ul>
+    <p class="note">Цена в демо условная и показывает, как работает расчёт. На рабочем сайте здесь стоят ваши настоящие расценки.</p>
+    <a class="jump" href="#zayavka">Вернуться к заявке</a>
+  </div>
+</section>
+
+<section class="band on-dark">
+  <div class="wrap">
+    <h2>От заявки до готового шкафа</h2>
+    <ul class="tl">
+      <li><b>Сегодня</b><span>Вы оставляете размеры и телефон. Мы перезваниваем и выбираем день.</span></li>
+      <li><b>В день замера</b><span>Мастер снимает точные размеры, показывает образцы и называет итоговую цену.</span></li>
+      <li><b>В день установки</b><span>Привозим готовые детали и собираем шкаф за один визит.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details open><summary>Замер правда бесплатный?</summary><p>Да. Мастер приезжает, снимает размеры и называет цену. Если она вам не подошла, вы ничего не платите.</p></details>
+      <details><summary>Что делать, если стены неровные?</summary><p>Замерщик проверяет стены уровнем в нескольких точках. Детали подгоняем под реальные размеры, щели закрываем планками в цвет шкафа.</p></details>
+      <details><summary>Можно ли встроить подсветку и розетки?</summary><p>Можно. Скажите об этом на замере, и мы заложим каналы для проводов до изготовления.</p></details>
+      <details><summary>Как меняется цена после замера?</summary><p>Цена на сайте примерная. Точную мастер называет на месте, и после этого она уже не растёт.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="last" id="last">
+  <div class="wrap">
+    <h2>Не хотите считать сами?</h2>
+    <p class="sub">Оставьте телефон. Мы перезвоним, зададим три вопроса и запишем вас на замер.</p>
+    <div class="quick">
+      <input type="tel" id="phone2" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" aria-label="Телефон">
+      <button type="button" id="go2">Перезвоните мне</button>
+      <p class="err" id="err2" role="alert"></p>
+    </div>
+    <p class="quick-done" id="quickDone" tabindex="-1">Спасибо, перезвоним и запишем вас на замер.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Демо-лендинг для сбора заявок. Тексты, цвета и блоки меняются под ваш бизнес. Подготовил Ali.</div>
+</footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function $(id){return document.getElementById(id)}
+  function all(q){return [].slice.call(document.querySelectorAll(q))}
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function clear(g){while(g.firstChild)g.removeChild(g.firstChild)}
+  function money(n){return String(Math.round(n/1000)*1000).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
+
+  var w=$('w'),h=$('h'),cab=$('cab'),inner=$('inner'),fill='hang';
+  var RATE={oak:21000,enamel:17000,mirror:19000}, COL={oak:'#D8B785',enamel:'#F1F2EF',mirror:'#CFDDE3'};
+  var INS={hang:['Больше плечиков',14000],shelf:['Больше полок',18000],mix:['Поровну',16000]};
+  function checked(n){return document.querySelector('input[name='+n+']:checked')}
+  function finKey(){return checked('fin').getAttribute('data-k')}
+  function doorsFor(W){return Math.max(2,Math.round(W/80))}
+
+  function drawCab(){
+    var W=+w.value,H=+h.value,F=finKey(),col=COL[F];
+    $('wOut').textContent=W+' см'; $('hOut').textContent=H+' см';
+    clear(cab);
+    var k=Math.min(330/400,236/300),pw=W*k,ph=H*k,x0=62+(330-pw)/2,y0=22+(236-ph),yb=y0+ph,doors=doorsFor(W),dw=pw/doors;
+    cab.appendChild(el('line',{x1:20,y1:yb,x2:430,y2:yb,stroke:'#161B1F','stroke-width':2}));
+    cab.appendChild(el('rect',{x:x0,y:y0,width:pw,height:ph,fill:col,stroke:'#161B1F','stroke-width':2.5}));
+    for(var i=0;i<doors;i++){
+      var dx=x0+i*dw;
+      if(F==='oak'&&i%3===1)cab.appendChild(el('rect',{x:dx+1,y:y0+1,width:dw-2,height:ph-2,fill:'#DCE6EA'}));
+      if(F==='mirror'){
+        cab.appendChild(el('line',{x1:dx+dw*.25,y1:y0+ph*.30,x2:dx+dw*.60,y2:y0+ph*.12,stroke:'#FFFFFF','stroke-width':3,'stroke-linecap':'round'}));
+        cab.appendChild(el('line',{x1:dx+dw*.30,y1:y0+ph*.40,x2:dx+dw*.50,y2:y0+ph*.30,stroke:'#FFFFFF','stroke-width':3,'stroke-linecap':'round'}));
+      }
+      if(i>0)cab.appendChild(el('line',{x1:dx,y1:y0,x2:dx,y2:yb,stroke:'#161B1F','stroke-width':2}));
+      cab.appendChild(el('rect',{x:(i%2===0)?dx+dw-9:dx+6,y:y0+ph/2-16,width:3,height:32,fill:'#161B1F'}));
+    }
+    var dy=yb+26,dxh=x0-24;
+    [[x0,dy,x0+pw,dy],[x0,dy-7,x0,dy+7],[x0+pw,dy-7,x0+pw,dy+7],[dxh,y0,dxh,yb],[dxh-7,y0,dxh+7,y0],[dxh-7,yb,dxh+7,yb]].forEach(function(p){
+      cab.appendChild(el('line',{x1:p[0],y1:p[1],x2:p[2],y2:p[3],stroke:'#161B1F','stroke-width':1.5}))});
+    var tw=el('text',{x:x0+pw/2,y:dy+22,'text-anchor':'middle'});tw.textContent=W+' см, '+doors+' '+(doors<5?'двери':'дверей');cab.appendChild(tw);
+    var th=el('text',{x:dxh-10,y:y0+ph/2,'text-anchor':'middle',transform:'rotate(-90 '+(dxh-10)+' '+(y0+ph/2)+')'});th.textContent=H+' см';cab.appendChild(th);
+  }
+
+  function drawInner(){
+    clear(inner);
+    var x0=30,y0=28,W=460,H=300,ln='#E9EEF1';
+    inner.appendChild(el('rect',{x:x0,y:y0,width:W,height:H,fill:'none',stroke:ln,'stroke-width':3}));
+    var plan={hang:['rod','rod','shelf'],shelf:['shelf','shelf','rod'],mix:['rod','shelf','mixed']}[fill],sw=W/3;
+    plan.forEach(function(t,i){
+      var x=x0+i*sw;
+      if(i>0)inner.appendChild(el('line',{x1:x,y1:y0,x2:x,y2:y0+H,stroke:ln,'stroke-width':3}));
+      inner.appendChild(el('line',{x1:x,y1:y0+42,x2:x+sw,y2:y0+42,stroke:ln,'stroke-width':2}));
+      function rod(yr,n,len){
+        inner.appendChild(el('line',{x1:x+12,y1:yr,x2:x+sw-12,y2:yr,stroke:'#F4C600','stroke-width':4,'stroke-linecap':'round'}));
+        for(var j=0;j<n;j++){var hx=x+26+j*((sw-52)/(n-1));
+          inner.appendChild(el('path',{d:'M'+hx+' '+yr+' v8 l-11 9 h22 l-11 -9',fill:'none',stroke:ln,'stroke-width':1.6}));
+          inner.appendChild(el('rect',{x:hx-10,y:yr+18,width:20,height:len+(j%2)*22,rx:3,fill:(j%3===0)?'#7F8C96':'#55616B'}));}
+      }
+      function shelves(ya,yb,n){for(var j=1;j<=n;j++){var ys=ya+(yb-ya)*j/(n+1);
+          inner.appendChild(el('line',{x1:x,y1:ys,x2:x+sw,y2:ys,stroke:ln,'stroke-width':2}));
+          inner.appendChild(el('rect',{x:x+16,y:ys-13,width:44,height:11,fill:'#7F8C96'}));
+          inner.appendChild(el('rect',{x:x+68,y:ys-17,width:34,height:15,fill:'#D8B785'}));}}
+      function drawers(n){for(var j=0;j<n;j++){var yd=y0+H-34*(j+1);
+          inner.appendChild(el('rect',{x:x+6,y:yd+3,width:sw-12,height:28,fill:'#3F4951',stroke:ln,'stroke-width':1.6}));
+          inner.appendChild(el('line',{x1:x+sw/2-16,y1:yd+17,x2:x+sw/2+16,y2:yd+17,stroke:'#F4C600','stroke-width':3,'stroke-linecap':'round'}));}}
+      if(t==='rod'){var dr=(fill==='hang'&&i===0);rod(y0+62,4,dr?70:120);if(dr)drawers(2);}
+      if(t==='shelf'){var low=(fill!=='hang'&&i===1)||(fill==='hang');shelves(y0+42,y0+H-(low?68:0),low?4:5);if(low)drawers(2);}
+      if(t==='mixed'){rod(y0+62,3,50);shelves(y0+170,y0+H,2);}
+    });
+    var txt={hang:[['Две секции со штангой','Платья, пальто и рубашки висят и не мнутся.'],['Секция с полками','Свитера, джинсы и коробки на уровне глаз.'],['Ящики внизу','Бельё и мелочи, полное выдвижение.']],
+             shelf:[['Две секции с полками','Стопки вещей, постельное бельё, коробки.'],['Секция со штангой','Одежда на плечиках в полный рост.'],['Ящики внизу','Бельё и мелочи, полное выдвижение.']],
+             mix:[['Секция со штангой','Длинная одежда на плечиках.'],['Секция с полками и ящиками','Вещи в стопках, бельё и мелочи.'],['Смешанная секция','Сверху короткие плечики, снизу две полки.']]}[fill];
+    var ul=$('parts');ul.innerHTML='';
+    txt.concat([['Антресоль над каждой секцией','Чемоданы и сезонные вещи.']]).forEach(function(p){var li=document.createElement('li');var b=document.createElement('b');b.textContent=p[0];var s=document.createElement('span');s.textContent=p[1];li.appendChild(b);li.appendChild(s);ul.appendChild(li)});
+    all('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-in')===fill)});
+  }
+
+  function price(){
+    var W=+w.value,H=+h.value,area=W*H/10000,front=area*RATE[finKey()],ins=INS[fill][1]*doorsFor(W)/3,sum=front+ins;
+    $('bArea').textContent='Фасад '+area.toFixed(1).replace('.',',')+' м², '+checked('fin').value.toLowerCase();
+    $('bFront').textContent=money(front);
+    $('bInLabel').textContent='Наполнение, вариант «'+INS[fill][0].toLowerCase()+'»';
+    $('bIn').textContent=money(ins);
+    $('bSum').textContent=money(sum); $('estTop').textContent=money(sum);
+    return sum;
+  }
+  function syncFin(){var k=finKey();all('.sw button').forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);b.querySelector('em').textContent=on?'Выбрано':'Выбрать';b.setAttribute('aria-pressed',on)})}
+  function refresh(){drawCab();drawInner();price();syncFin()}
+
+  w.addEventListener('input',refresh);h.addEventListener('input',refresh);
+  all('input[name=fin]').forEach(function(r){r.addEventListener('change',refresh)});
+  all('.sw button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelector('input[name=fin][data-k='+b.getAttribute('data-k')+']').checked=true;refresh()})});
+  all('.seg button').forEach(function(b){b.addEventListener('click',function(){fill=b.getAttribute('data-in');refresh()})});
+  refresh();
+
+  function fmtPhone(v){
+    var d=v.replace(/\D/g,'');
+    if(d.charAt(0)==='7'||d.charAt(0)==='8')d=d.slice(1);
+    d=d.slice(0,10);
+    if(!d)return '';
+    var r='+7 '+d.slice(0,3);
+    if(d.length>3)r+=' '+d.slice(3,6);
+    if(d.length>6)r+='-'+d.slice(6,8);
+    if(d.length>8)r+='-'+d.slice(8,10);
+    return r;
+  }
+  ['phone','phone2'].forEach(function(id){var p=$(id);p.addEventListener('input',function(){p.value=fmtPhone(p.value);p.classList.remove('bad')})});
+
+  var board=$('board'),err=$('err');
+  function send(e){
+    if(e&&e.preventDefault)e.preventDefault();
+    var ni=$('name'),pi=$('phone'),n=ni.value.trim(),p=pi.value.replace(/\D/g,'');
+    ni.classList.toggle('bad',!n);pi.classList.toggle('bad',!!n&&p.length<11);
+    if(!n){err.textContent='Напишите имя, чтобы мы знали, как к вам обращаться.';ni.focus();return}
+    if(p.length<11){err.textContent=p.length?'В номере не хватает цифр, проверьте телефон.':'Напишите телефон, чтобы мы могли перезвонить.';pi.focus();return}
+    err.textContent='';
+    $('doneText').textContent=n+', мы перезвоним и выберем день замера. В заявке уже есть ниша '+w.value+' на '+h.value+' см, шкаф '+checked('place').value+', отделка «'+checked('fin').value+'», наполнение «'+INS[fill][0].toLowerCase()+'», примерная цена '+money(price())+'.';
+    board.classList.add('sent');$('done').focus();
+  }
+  $('form').addEventListener('submit',send);
+  $('go').addEventListener('click',send);
+  ['name','phone'].forEach(function(id){$(id).addEventListener('keydown',function(ev){if(ev.key==='Enter')send(ev)});$(id).addEventListener('input',function(){this.classList.remove('bad');err.textContent=''})});
+  $('again').addEventListener('click',function(){board.classList.remove('sent')});
+  all('a[href="#zayavka"]').forEach(function(a){a.addEventListener('click',function(){board.classList.remove('sent')})});
+
+  function send2(){
+    var pi=$('phone2'),p=pi.value.replace(/\D/g,'');
+    if(p.length<11){pi.classList.add('bad');$('err2').textContent=p.length?'В номере не хватает цифр, проверьте телефон.':'Напишите телефон, чтобы мы могли перезвонить.';pi.focus();return}
+    $('err2').textContent='';$('last').classList.add('sent');$('quickDone').focus();
+  }
+  $('go2').addEventListener('click',send2);
+  $('phone2').addEventListener('keydown',function(ev){if(ev.key==='Enter')send2()});
+})();
+</script>
+</body>
+</html>
